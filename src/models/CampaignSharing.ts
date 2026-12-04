@@ -268,14 +268,19 @@ export default class CampaignSharing {
                     .isEmpty()
         );
 
-        const { userGroups } = await this.db.getMetadata<{ userGroups: UserGroup[] }>({
-            userGroups: {
-                fields: userGroupFields,
-                filters: [`name:in:[${orgUnitGroupsMatching.map(oug => oug.name).join(",")}]`],
+        if (_.isEmpty(orgUnitGroupsMatching)) return { users: [] };
+
+        // Get the users directly: DHIS2 ignores the requested fields for users nested in userGroups
+        // (it returns only id/code/name/displayName/username, without the userRoles).
+        const userGroupNames = orgUnitGroupsMatching.map(oug => oug.name).join(",");
+
+        const { users: usersInGroups } = await this.db.getMetadata<{ users: User[] }>({
+            users: {
+                fields: userFields,
+                filters: [`userGroups.name:in:[${userGroupNames}]`],
             },
         });
 
-        const usersInGroups = _.flatMap(userGroups, userGroup => userGroup.users);
         const userAccesses = getUserAccessesFilteredByRoles(usersInGroups, filter);
 
         return { users: userAccesses };
