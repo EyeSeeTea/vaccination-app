@@ -3,7 +3,7 @@
         "/metadata",
         {
             "translate": true,
-            "userGroups:fields": "id,name,users[id,displayName,userRoles[id,name]]",
+            "userGroups:fields": "id,name,users[id,displayName,userRoles[id,code]]",
             "userGroups:filter": "name:in:[Vaccination Referents,HMIS Officers]"
         }
     ],

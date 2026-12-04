@@ -3,7 +3,7 @@
         "/metadata",
         {
             "translate": true,
-            "users:fields": "id,displayName,userRoles[id,name]",
+            "users:fields": "id,displayName,userRoles[id,code]",
             "users:filter": "dataViewOrganisationUnits.id:in:[wY8HiLmETeU]"
         }
     ],
@@ -14,12 +14,11 @@
                 "id": "M8wM88OFDzD",
                 "userRoles": [
                     {
-                        "id": "A44s8cOcMP4",
-                        "name": "Position: Ops Staff (non-medical)"
+                        "id": "A44s8cOcMP4"
                     },
                     {
                         "id": "N4dxeOVu7aN",
-                        "name": "Position: Field User"
+                        "code": "POSITION_DATA"
                     }
                 ]
             },
@@ -29,19 +28,19 @@
                 "userRoles": [
                     {
                         "id": "Oyu401YFLyv",
-                        "name": "RVC App: Access"
+                        "code": "RVC_APP_ACCESS"
                     },
                     {
                         "id": "eCY3RWokKlH",
-                        "name": "RVC App: Campaign Manager"
+                        "code": "RVC_APP_CAMPAIGN_MANAGER"
                     },
                     {
                         "id": "gmOkgYI46ny",
-                        "name": "Position: Medical Focal Point"
+                        "code": "POSITION_PMR_MFP_MTL"
                     },
                     {
                         "id": "mnIBssgDVSC",
-                        "name": "Data Entry: Online Edit"
+                        "code": "DATA_ENTRY_ACCESS_AND_EDIT"
                     }
                 ]
             }

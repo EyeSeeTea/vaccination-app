@@ -1,15 +1,13 @@
 import _ from "lodash";
-import { NamedObject } from "../models/db.types";
+import { UserRole } from "../models/db.types";
 
 export function hasCurrentUserRoles(
     currentUserRoleIds: string[],
-    allUserRoles: NamedObject[],
-    roleNames: string[]
+    allUserRoles: UserRole[],
+    roleCodes: string[]
 ): boolean {
     const userRoleIds = _(allUserRoles)
-        .keyBy(role => role.name)
-        .at(roleNames)
-        .compact()
+        .filter(role => roleCodes.includes(role.code))
         .map(role => role.id)
         .value();
 

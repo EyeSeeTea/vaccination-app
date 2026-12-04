@@ -12,25 +12,41 @@ import {
     CategoryOption,
     CategoryOptionCombo,
     Attribute,
-    NamedObject,
     Indicator,
     getId,
     getCode,
     NamedRef,
+    UserRole,
 } from "./db.types";
 import { sortAgeGroups } from "../utils/age-groups";
 import { interpolate } from "../utils/strings";
 import { assert } from "../utils/assert";
 import { dataElementsInfo, indicatorsInfo } from "./D2CampaignMetadata";
 
-export const userRoles = {
-    app: "RVC App: Access",
-    campaignManager: "RVC App: Campaign Manager",
-    feedback: "RVC App: Feedback",
-    fieldUser: "Position: Field User",
-    medicalFocalPoint: "Position: Medical Focal Point",
-    onlineDataEntry: "Data Entry: Online Edit",
+/*
+    User roles are matched by code (not by name), so they can be renamed freely.
+    The codes are set in the server via API (the Users app does not show them).
+*/
+export const userRoleCodes = {
+    appAccess: "RVC_APP_ACCESS", // VC App: Access
+    campaignManager: "RVC_APP_CAMPAIGN_MANAGER", // VC App: Campaign Manager
+    feedback: "RVC_APP_FEEDBACK", // VC App: Feedback
+    setTargetPopulation: "RVC_SET_TARGET_POPULATION", // VC: Set Target Population
+    positionPmrMfpMtl: "POSITION_PMR_MFP_MTL", // Position: PMR/MFP/MTL
+    positionData: "POSITION_DATA", // Position: Data
+    positionStandardUser: "POSITION_STANDARD_USER", // Position: Standard User
+    dataEntryAccessAndEdit: "DATA_ENTRY_ACCESS_AND_EDIT", // Data Entry: Access and Edit
+    positionMedCo: "POSITION_MEDCO", // Position: MedCo
+    positionTesaCo: "POSITION_TESACO", // Position: TesaCo
 };
+
+/* Roles of users in campaign projects: they can set the target population and get dashboard access */
+export const projectUserRoleCodes = [
+    userRoleCodes.positionPmrMfpMtl,
+    userRoleCodes.positionData,
+    userRoleCodes.positionStandardUser,
+    userRoleCodes.dataEntryAccessAndEdit,
+];
 
 const categoryCodes = [
     "RVC_GENDER",
@@ -72,14 +88,10 @@ export const baseConfig = {
     dataElementCodeForPopulationByAge: "RVC_POPULATION_BY_AGE",
     dataSetDashboardCodePrefix: "RVC_CAMPAIGN",
     dataSetExtraIdentifiables: ["AdRfEJo79yD", "SrPi5dzhNcD"],
-    userRoleNames: {
-        manager: [userRoles.campaignManager],
-        feedback: [userRoles.feedback],
-        targetPopulation: [
-            userRoles.medicalFocalPoint,
-            userRoles.fieldUser,
-            userRoles.onlineDataEntry,
-        ],
+    userRoleCodes: {
+        manager: [userRoleCodes.campaignManager],
+        feedback: [userRoleCodes.feedback],
+        targetPopulation: [userRoleCodes.setTargetPopulation, ...projectUserRoleCodes],
     },
 };
 
@@ -94,7 +106,7 @@ type BaseConfig = typeof baseConfig;
 
 export interface MetadataConfig extends BaseConfig {
     currentUser: User;
-    userRoles: NamedObject[];
+    userRoles: UserRole[];
     attributes: {
         app: Attribute;
         hideInTallySheet: Attribute;
@@ -644,7 +656,7 @@ type RawMetadataConfig1 = {
     dataSets: DataSet[];
     indicators: Indicator[];
     organisationUnitLevels: OrganisationUnitLevel[];
-    userRoles: NamedObject[];
+    userRoles: UserRole[];
     legendSets: Ref[];
 };
 
@@ -653,13 +665,14 @@ type RawMetadataConfig2 = {
 };
 
 export async function getMetadataConfig(db: DbD2): Promise<MetadataConfig> {
-    const userRoleNames = _(baseConfig.userRoleNames as _.Dictionary<string[]>)
+    const userRoleCodes = _(baseConfig.userRoleCodes as _.Dictionary<string[]>)
         .values()
         .flatten()
+        .uniq()
         .value();
 
-    const namedObjectFields = { id: true, name: true };
-    const userRolesFilter = "name:in:[" + userRoleNames.join(",") + "]";
+    const userRoleFields = { id: true, name: true, code: true };
+    const userRolesFilter = "code:in:[" + userRoleCodes.join(",") + "]";
     const codeFilter = "code:startsWith:RVC_";
     const modelParams = { filters: [codeFilter] };
 
@@ -695,7 +708,7 @@ export async function getMetadataConfig(db: DbD2): Promise<MetadataConfig> {
         },
         legendSets: { fields: { id: true, code: true }, filters: [codeFilter] },
         organisationUnitLevels: {},
-        userRoles: { fields: namedObjectFields, filters: [userRolesFilter] },
+        userRoles: { fields: userRoleFields, filters: [userRolesFilter] },
     };
 
     // Second request with different fields to avoid fetching too much data

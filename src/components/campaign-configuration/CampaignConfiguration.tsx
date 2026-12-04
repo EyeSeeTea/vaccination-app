@@ -83,15 +83,15 @@ class CampaignConfiguration extends React.Component<
         };
     }
 
-    hasCurrentUserRoles(userRoleNames: string[]) {
+    hasCurrentUserRoles(userRoleCodes: string[]) {
         return hasCurrentUserRoles(
             this.props.config.currentUser.userRoleIds,
             this.props.config.userRoles,
-            userRoleNames
+            userRoleCodes
         );
     }
 
-    roles = this.props.config.userRoleNames;
+    roles = this.props.config.userRoleCodes;
     isCurrentUserManager = this.hasCurrentUserRoles(this.roles.manager);
     canCurrentUserSetTargetPopulation = this.hasCurrentUserRoles(this.roles.targetPopulation);
 

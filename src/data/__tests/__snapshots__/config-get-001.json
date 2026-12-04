@@ -23,8 +23,8 @@
             "legendSets:filter": "code:startsWith:RVC_",
             "organisationUnitLevels:fields": "id,displayName,level",
             "translate": true,
-            "userRoles:fields": "id,name",
-            "userRoles:filter": "name:in:[RVC App: Campaign Manager,RVC App: Feedback,Position: Medical Focal Point,Position: Field User,Data Entry: Online Edit]"
+            "userRoles:fields": "id,name,code",
+            "userRoles:filter": "code:in:[RVC_APP_CAMPAIGN_MANAGER,RVC_APP_FEEDBACK,RVC_SET_TARGET_POPULATION,POSITION_PMR_MFP_MTL,POSITION_DATA,POSITION_STANDARD_USER,DATA_ENTRY_ACCESS_AND_EDIT]"
         }
     ],
     "returnValue": {
@@ -9912,23 +9912,28 @@
         "userRoles": [
             {
                 "id": "mnIBssgDVSC",
-                "name": "Data Entry: Online Edit"
+                "name": "Data Entry: Access and Edit",
+                "code": "DATA_ENTRY_ACCESS_AND_EDIT"
             },
             {
                 "id": "N4dxeOVu7aN",
-                "name": "Position: Field User"
+                "name": "Position: Data",
+                "code": "POSITION_DATA"
             },
             {
                 "id": "gmOkgYI46ny",
-                "name": "Position: Medical Focal Point"
+                "name": "Position: PMR/MFP/MTL",
+                "code": "POSITION_PMR_MFP_MTL"
             },
             {
                 "id": "eCY3RWokKlH",
-                "name": "RVC App: Campaign Manager"
+                "name": "VC App: Campaign Manager",
+                "code": "RVC_APP_CAMPAIGN_MANAGER"
             },
             {
                 "id": "qmkUQwwMsuS",
-                "name": "RVC App: Feedback"
+                "name": "VC App: Feedback",
+                "code": "RVC_APP_FEEDBACK"
             }
         ]
     }

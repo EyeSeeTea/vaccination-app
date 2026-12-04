@@ -58,7 +58,7 @@ export interface UserGroup {
 export interface UserRole {
     id: string;
     name: string;
-    authorities: string[];
+    code: string;
 }
 
 export interface OrganisationUnitPathOnly {
