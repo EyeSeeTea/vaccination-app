@@ -3,7 +3,7 @@
         "/metadata",
         {
             "translate": true,
-            "users:fields": "id,displayName,userRoles[id,name]",
+            "users:fields": "id,displayName,userRoles[id,code]",
             "users:filter": "dataViewOrganisationUnits.id:in:[o9PqPy9YOvf]"
         }
     ],
@@ -14,20 +14,18 @@
                 "id": "pYMdq6Qm9Kx",
                 "userRoles": [
                     {
-                        "id": "GdIbF2MxRBn",
-                        "name": "Maps: Access and Edit"
+                        "id": "GdIbF2MxRBn"
                     },
                     {
                         "id": "IQ6i3gWsYYa",
-                        "name": "Position: MedCo"
+                        "code": "POSITION_MEDCO"
                     },
                     {
-                        "id": "NvJp3ED8MT8",
-                        "name": "Analysis: Individual Apps"
+                        "id": "NvJp3ED8MT8"
                     },
                     {
                         "id": "Oyu401YFLyv",
-                        "name": "RVC App: Access"
+                        "code": "RVC_APP_ACCESS"
                     }
                 ]
             },
@@ -36,20 +34,17 @@
                 "id": "NmI3ukJYJUa",
                 "userRoles": [
                     {
-                        "id": "GdIbF2MxRBn",
-                        "name": "Maps: Access and Edit"
+                        "id": "GdIbF2MxRBn"
                     },
                     {
-                        "id": "NvJp3ED8MT8",
-                        "name": "Analysis: Individual Apps"
+                        "id": "NvJp3ED8MT8"
                     },
                     {
                         "id": "Oyu401YFLyv",
-                        "name": "RVC App: Access"
+                        "code": "RVC_APP_ACCESS"
                     },
                     {
-                        "id": "eANTPuEwDDF",
-                        "name": "Position: Analyst"
+                        "id": "eANTPuEwDDF"
                     }
                 ]
             },
@@ -58,20 +53,17 @@
                 "id": "u3zhQoV2eAk",
                 "userRoles": [
                     {
-                        "id": "GdIbF2MxRBn",
-                        "name": "Maps: Access and Edit"
+                        "id": "GdIbF2MxRBn"
                     },
                     {
-                        "id": "NvJp3ED8MT8",
-                        "name": "Analysis: Individual Apps"
+                        "id": "NvJp3ED8MT8"
                     },
                     {
                         "id": "Oyu401YFLyv",
-                        "name": "RVC App: Access"
+                        "code": "RVC_APP_ACCESS"
                     },
                     {
-                        "id": "eANTPuEwDDF",
-                        "name": "Position: Analyst"
+                        "id": "eANTPuEwDDF"
                     }
                 ]
             },
@@ -80,24 +72,21 @@
                 "id": "xywTylUgF4d",
                 "userRoles": [
                     {
-                        "id": "GdIbF2MxRBn",
-                        "name": "Maps: Access and Edit"
+                        "id": "GdIbF2MxRBn"
                     },
                     {
-                        "id": "NvJp3ED8MT8",
-                        "name": "Analysis: Individual Apps"
+                        "id": "NvJp3ED8MT8"
                     },
                     {
                         "id": "Oyu401YFLyv",
-                        "name": "RVC App: Access"
+                        "code": "RVC_APP_ACCESS"
                     },
                     {
-                        "id": "eANTPuEwDDF",
-                        "name": "Position: Analyst"
+                        "id": "eANTPuEwDDF"
                     },
                     {
                         "id": "eCY3RWokKlH",
-                        "name": "RVC App: Campaign Manager"
+                        "code": "RVC_APP_CAMPAIGN_MANAGER"
                     }
                 ]
             },
@@ -107,19 +96,18 @@
                 "userRoles": [
                     {
                         "id": "Oyu401YFLyv",
-                        "name": "RVC App: Access"
+                        "code": "RVC_APP_ACCESS"
                     },
                     {
-                        "id": "eANTPuEwDDF",
-                        "name": "Position: Analyst"
+                        "id": "eANTPuEwDDF"
                     },
                     {
                         "id": "eCY3RWokKlH",
-                        "name": "RVC App: Campaign Manager"
+                        "code": "RVC_APP_CAMPAIGN_MANAGER"
                     },
                     {
                         "id": "mnIBssgDVSC",
-                        "name": "Data Entry: Online Edit"
+                        "code": "DATA_ENTRY_ACCESS_AND_EDIT"
                     }
                 ]
             },
@@ -128,12 +116,11 @@
                 "id": "NMTfQgDxnwN",
                 "userRoles": [
                     {
-                        "id": "GdIbF2MxRBn",
-                        "name": "Maps: Access and Edit"
+                        "id": "GdIbF2MxRBn"
                     },
                     {
                         "id": "IQ6i3gWsYYa",
-                        "name": "Position: MedCo"
+                        "code": "POSITION_MEDCO"
                     }
                 ]
             },
@@ -143,7 +130,7 @@
                 "userRoles": [
                     {
                         "id": "imjx3wfUjCJ",
-                        "name": "Position: TesaCo"
+                        "code": "POSITION_TESACO"
                     }
                 ]
             },
@@ -152,8 +139,7 @@
                 "id": "nBZeB3pVjnp",
                 "userRoles": [
                     {
-                        "id": "eANTPuEwDDF",
-                        "name": "Position: Analyst"
+                        "id": "eANTPuEwDDF"
                     }
                 ]
             },
@@ -162,12 +148,10 @@
                 "id": "QPNB7wFWJgs",
                 "userRoles": [
                     {
-                        "id": "A44s8cOcMP4",
-                        "name": "Position: Ops Staff (non-medical)"
+                        "id": "A44s8cOcMP4"
                     },
                     {
-                        "id": "GdIbF2MxRBn",
-                        "name": "Maps: Access and Edit"
+                        "id": "GdIbF2MxRBn"
                     }
                 ]
             },
@@ -176,24 +160,22 @@
                 "id": "fLbDGgBmVpW",
                 "userRoles": [
                     {
-                        "id": "GdIbF2MxRBn",
-                        "name": "Maps: Access and Edit"
+                        "id": "GdIbF2MxRBn"
                     },
                     {
                         "id": "IQ6i3gWsYYa",
-                        "name": "Position: MedCo"
+                        "code": "POSITION_MEDCO"
                     },
                     {
-                        "id": "NvJp3ED8MT8",
-                        "name": "Analysis: Individual Apps"
+                        "id": "NvJp3ED8MT8"
                     },
                     {
                         "id": "Oyu401YFLyv",
-                        "name": "RVC App: Access"
+                        "code": "RVC_APP_ACCESS"
                     },
                     {
                         "id": "eCY3RWokKlH",
-                        "name": "RVC App: Campaign Manager"
+                        "code": "RVC_APP_CAMPAIGN_MANAGER"
                     }
                 ]
             },
@@ -202,8 +184,7 @@
                 "id": "t6SaSNhpRTf",
                 "userRoles": [
                     {
-                        "id": "eANTPuEwDDF",
-                        "name": "Position: Analyst"
+                        "id": "eANTPuEwDDF"
                     }
                 ]
             },
@@ -212,8 +193,7 @@
                 "id": "bu1Qa4rPzHB",
                 "userRoles": [
                     {
-                        "id": "eANTPuEwDDF",
-                        "name": "Position: Analyst"
+                        "id": "eANTPuEwDDF"
                     }
                 ]
             },
@@ -222,8 +202,7 @@
                 "id": "mJsPEpfX1EG",
                 "userRoles": [
                     {
-                        "id": "eANTPuEwDDF",
-                        "name": "Position: Analyst"
+                        "id": "eANTPuEwDDF"
                     }
                 ]
             },
@@ -232,8 +211,7 @@
                 "id": "htlpceIorFi",
                 "userRoles": [
                     {
-                        "id": "eANTPuEwDDF",
-                        "name": "Position: Analyst"
+                        "id": "eANTPuEwDDF"
                     }
                 ]
             },
@@ -242,8 +220,7 @@
                 "id": "FBjVeNd8xW0",
                 "userRoles": [
                     {
-                        "id": "eANTPuEwDDF",
-                        "name": "Position: Analyst"
+                        "id": "eANTPuEwDDF"
                     }
                 ]
             },
@@ -252,8 +229,7 @@
                 "id": "pBbgF5AuDnR",
                 "userRoles": [
                     {
-                        "id": "eANTPuEwDDF",
-                        "name": "Position: Analyst"
+                        "id": "eANTPuEwDDF"
                     }
                 ]
             }

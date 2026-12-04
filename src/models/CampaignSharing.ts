@@ -4,7 +4,7 @@ import { OrganisationUnitGroupSet, Sharing } from "./db.types";
 import Campaign from "./campaign";
 import DbD2 from "./db-d2";
 import { promiseMap } from "../utils/promises";
-import { userRoles } from "./config";
+import { projectUserRoleCodes, userRoleCodes } from "./config";
 
 /*
     Return sharing object (public, external, user, user groups) accesses for campaign objects.
@@ -42,7 +42,8 @@ interface UserGroupsSharingFilter {
 interface UsersByOrgUnitsSharingFilter {
     type: "usersByOrgUnits";
     level: number;
-    userRoles: Array<string[]>;
+    /* All groups must match (AND); within a group, any role code (OR) */
+    userRoleCodes: Array<string[]>;
     permission: ObjectPermission;
 }
 
@@ -50,7 +51,8 @@ interface UsersByOrgUnitsInGroupSetSharingFilter {
     type: "usersByOrgUnitsInGroupSet";
     level: number;
     organisationUnitGroupSetName: string;
-    userRoles: Array<string[]>;
+    /* All groups must match (AND); within a group, any role code (OR) */
+    userRoleCodes: Array<string[]>;
     permission: ObjectPermission;
 }
 
@@ -65,14 +67,14 @@ interface User {
     displayName: string;
     userRoles: Array<{
         id: string;
-        name: string;
+        code: string | undefined;
     }>;
 }
 
 const userFields = {
     id: true,
     displayName: true,
-    userRoles: { id: true, name: true },
+    userRoles: { id: true, code: true },
 };
 
 interface UserGroup {
@@ -121,27 +123,20 @@ export default class CampaignSharing {
                 {
                     type: "usersByOrgUnits",
                     level: 4,
-                    userRoles: [
-                        [userRoles.app],
-                        [
-                            userRoles.medicalFocalPoint,
-                            userRoles.fieldUser,
-                            userRoles.onlineDataEntry,
-                        ],
-                    ],
+                    userRoleCodes: [[userRoleCodes.appAccess], projectUserRoleCodes],
                     permission: { metadata: "edit" },
                 },
                 {
                     type: "usersByOrgUnits",
                     level: 3,
-                    userRoles: [["MedCo"]],
+                    userRoleCodes: [[userRoleCodes.positionMedCo]],
                     permission: { metadata: "edit" },
                 },
                 {
                     type: "usersByOrgUnitsInGroupSet",
                     level: 3,
                     organisationUnitGroupSetName: "4. Operational Cells",
-                    userRoles: [["TesaCo"]],
+                    userRoleCodes: [[userRoleCodes.positionTesaCo]],
                     permission: { metadata: "edit" },
                 },
             ],
@@ -308,13 +303,13 @@ function getAccesses<K extends keyof UserAndGroupAccesses>(
 
 function getUserAccessesFilteredByRoles(
     users: User[],
-    sharing: { userRoles: Array<string[]>; permission: ObjectPermission }
+    sharing: { userRoleCodes: Array<string[]>; permission: ObjectPermission }
 ): Access[] {
     const userMatchesUserRoles = (user: User) => {
         const userRoles = user.userRoles || [];
-        const userRoleNames = userRoles.map(userRole => userRole.name);
-        return sharing.userRoles.every(
-            expectedUserRoles => _.intersection(userRoleNames, expectedUserRoles).length > 0
+        const userRoleCodes = _.compact(userRoles.map(userRole => userRole.code));
+        return sharing.userRoleCodes.every(
+            expectedCodes => _.intersection(userRoleCodes, expectedCodes).length > 0
         );
     };
 

@@ -50,7 +50,7 @@ class App extends Component<AppProps, AppState> {
         const showFeedbackForCurrentUser = hasCurrentUserRoles(
             config.currentUser.userRoleIds,
             config.userRoles,
-            config.userRoleNames.feedback
+            config.userRoleCodes.feedback
         );
 
         if (appConfig && appConfig.feedback && showFeedbackForCurrentUser) {
